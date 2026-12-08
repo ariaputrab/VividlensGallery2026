@@ -13,4 +13,4 @@ const CONFIG_APP = {
     // 3. Konfigurasi Database Supabase Anda
     supabaseUrl: "https://aizhweokxpxfrczqsuik.supabase.co",
     supabaseKey: "sb_publishable_bEKjQ-KQvs3GZpH0eVaHbw_N0ssNYKp"
-};Í
+};
