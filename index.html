@@ -759,11 +759,16 @@
 
             if (supabaseClient && appState.clientData && appState.clientData.slug) {
                 try {
-                    await supabaseClient.from('clients').update({
+                    const { data: upData, error: upErr } = await supabaseClient.from('clients').update({
                         status_selection: 'submitted',
                         submitted_at: new Date().toISOString(),
                         selected_photos: selectedNames.join(', ')
-                    }).eq('slug', appState.clientData.slug);
+                    }).eq('slug', appState.clientData.slug).select('slug');
+                    if (upErr) {
+                        console.error("Gagal sinkron status seleksi ke Supabase:", upErr);
+                    } else if (!upData || upData.length === 0) {
+                        console.error("Update tidak mengubah baris apa pun (cek izin UPDATE / policy RLS).");
+                    }
                 } catch (dbErr) {
                     console.error("Gagal sinkron status seleksi ke Supabase:", dbErr);
                 }
